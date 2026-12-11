@@ -43,7 +43,7 @@ do
     continue
   fi
 
-  # Massage the output we previous recieved to match what the endpoint is expecting for inputs
+  # Massage the output we previous received to match what the endpoint is expecting for inputs
   cat "$identifier-metadata.json" | jq 'map({title, flavor, fields: .fields | map(select(.id != "createdBy")) | map({id, value})})' > "$identifier-formatted.json"
 
   echo "Creating series on $TO_HOST"
